@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect - Task 2 Upload</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>CampusConnect Profile Picture</h1>
+    <p class="subtitle">Only JPG and PNG files up to 2 MB are accepted.</p>
+
+    <form id="uploadForm">
+      <label for="profilePicture">Select profile picture</label>
+      <input id="profilePicture" name="profilePicture" type="file"
+             accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+      <button type="submit">Upload securely</button>
+    </form>
+    <pre id="result" aria-live="polite">Result will appear here.</pre>
+    <img id="preview" alt="Uploaded profile preview">
+  </main>
+
+  <script>
+    document.getElementById("uploadForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const response = await fetch("/upload/profile", {
+        method: "POST",
+        body: form
+      });
+      const data = await response.json();
+      document.getElementById("result").textContent =
+        `${response.status}\n${JSON.stringify(data, null, 2)}`;
+      if (data.success) {
+        const preview = document.getElementById("preview");
+        preview.src = data.downloadUrl;
+        preview.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

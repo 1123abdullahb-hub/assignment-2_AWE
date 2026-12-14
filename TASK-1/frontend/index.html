@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect - Task 1 Login</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>CampusConnect Login</h1>
+    <p class="subtitle">SQL injection security demonstration</p>
+
+    <label for="implementation">Implementation</label>
+    <select id="implementation">
+      <option value="secure">Secure (prepared query)</option>
+      <option value="insecure">Insecure (demonstration)</option>
+    </select>
+
+    <label for="username">Username</label>
+    <input id="username" value="alice" autocomplete="username">
+
+    <label for="password">Password</label>
+    <input id="password" type="password" value="student123" autocomplete="current-password">
+
+    <button id="login" type="button">Login</button>
+    <pre id="result" aria-live="polite">Result will appear here.</pre>
+  </main>
+
+  <script>
+    document.getElementById("login").addEventListener("click", async () => {
+      const implementation = document.getElementById("implementation").value;
+      const body = {
+        username: document.getElementById("username").value,
+        password: document.getElementById("password").value
+      };
+      const response = await fetch(`/login/${implementation}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      document.getElementById("result").textContent =
+        `${response.status}\n${JSON.stringify(await response.json(), null, 2)}`;
+    });
+  </script>
+</body>
+</html>
